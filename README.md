@@ -30,3 +30,9 @@ npm run ver         # servidor local en http://localhost:8080
 ## Hacer la web de una autoescuela concreta
 `BOT_DIR=<carpeta del bot de esa autoescuela> npm run construir` la rehace con su ficha; los textos fijos de `index.html`
 (nombre en la cabecera, dirección, aviso de ejemplo) se cambian a mano, como se hizo en Trofeo.
+
+## Vídeo para enseñarla
+`video/` es la página https://impactwere.github.io/autoescuela-web/video/ con `web-y-asistente.mp4` (1:42, sin voz): la web,
+el asistente matriculando y reservando una práctica y el panel. Se graba de nuevo con `node fuente/video.mjs` (Chrome de
+hyperframes, música y sonidos de `../BOT_autoescuela-bot/scripts/video/audio4.py`, ffmpeg). Es el enlace que llevan los
+mensajes de `Recursos_ImpactWere/Prospección/autoescuelas-mensajes.html`.
