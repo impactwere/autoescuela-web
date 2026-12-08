@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Autoescuela Rotonda · web de ejemplo para autoescuelas</title>
+<meta name="description" content="Web de ejemplo para autoescuelas: tarifas del permiso B, moto y ciclomotor, calculadora del carnet y un asistente de WhatsApp que matricula.">
+<meta name="page-type" content="place">
+<meta name="site-kind" content="other">
+<meta name="page-kind" content="place">
+<meta name="theme-color" content="#14513f">
+<meta property="og:title" content="Así puede ser la web de tu autoescuela · ImpactWere">
+<meta property="og:description" content="Web de ejemplo con tarifas, calculadora del carnet y un asistente de WhatsApp que matricula y reserva prácticas. Pruébalo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://impactwere.github.io/autoescuela-web/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://impactwere.github.io/autoescuela-web/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://impactwere.github.io/autoescuela-web/">
+<script type="application/ld+json" id="datosNegocio">{"@context":"https://schema.org","@type":"DrivingSchool","name":"Autoescuela Rotonda","url":"https://impactwere.github.io/autoescuela-web/","image":"https://impactwere.github.io/autoescuela-web/share.jpg","hasMap":"https://www.google.com/maps/search/?api=1&query=Autoescuela%20Rotonda%2C%20Calle%20Mayor%2012%2C%20local%203%2C%20Guadalajara","priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":"Calle Mayor 12, local 3","addressLocality":"Guadalajara","addressRegion":"Guadalajara","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"16:30","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"16:30","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"16:30","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"16:30","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"16:30","closes":"20:30"}],"makesOffer":[{"@type":"Offer","name":"Matrícula Permiso B (coche)","price":180,"priceCurrency":"EUR"},{"@type":"Offer","name":"Matrícula Permiso A2 (moto)","price":160,"priceCurrency":"EUR"},{"@type":"Offer","name":"Matrícula Permiso AM (ciclomotor)","price":120,"priceCurrency":"EUR"},{"@type":"Offer","name":"Matrícula B + A2 (coche y moto)","price":290,"priceCurrency":"EUR"}]}</script>
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="assets/marca/icono.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fuentes/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fuentes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sitio.css">
+<link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+<!-- Plantilla de ImpactWere para autoescuelas (Autoescuela Rotonda es inventada).
+     Tarifas, horarios, permisos y preguntas salen de la ficha del bot (Bot/negocio.json → js/datos-autoescuela.js):
+     la web y el asistente dicen siempre lo mismo. El chat es el bot real funcionando en esta página (js/bot.js);
+     el panel de la oficina está en panel/. Fotos: provisionales (Wikimedia Commons), a sustituir por las de la autoescuela. -->
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<div class="aviso-demo" role="note"><b>Web de ejemplo de ImpactWere</b> · Así puede ser la web de tu autoescuela, con tus precios y tu asistente de WhatsApp. <a href="https://impactwere.github.io/" target="_blank" rel="noopener">Quiénes somos</a></div>
+
+<header class="cab" id="cab">
+  <div class="wrap">
+    <a class="marca" href="#principal" aria-label="Autoescuela Rotonda, inicio"><img src="assets/marca/icono.svg" alt="" width="42" height="42"><span><b>Rotonda</b><small>Autoescuela · Guadalajara</small></span></a>
+    <nav class="nav" id="nav" aria-label="Secciones">
+      <a href="#tarifas">Tarifas</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#asistente">Asistente</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#visita">Dónde estamos</a>
+      <a href="panel/">Panel</a>
+    </nav>
+    <button class="btn" type="button" data-chat data-texto="Quiero matricularme"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Matricularme</button>
+    <button class="menu-boton" id="menuBoton" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="hero" data-enter aria-labelledby="titulo">
+    <picture><source media="(max-width: 620px)" srcset="assets/img/photo-f147385625-780x975.webp"><img class="hero-foto" src="assets/img/photo-f147385625-1280.webp" srcset="assets/img/photo-f147385625-960.webp 960w, assets/img/photo-f147385625-1280.webp 1280w, assets/img/photo-f147385625.webp 1400w" sizes="100vw" alt="Manos de un alumno al volante, en la posición de las diez y diez" width="1400" height="937" fetchpriority="high"></picture>
+    <div class="wrap">
+      <p class="antetitulo" style="color:var(--oro)">Autoescuela en Guadalajara</p>
+      <h1 id="titulo">Tu carnet de coche y moto, <em>a la primera</em></h1>
+      <p class="entradilla">Teórico online y en el aula, prácticas con tu profesor de siempre y un asistente de WhatsApp que te contesta, te matricula y te reserva las clases a cualquier hora.</p>
+      <p class="hero-precio"><b data-precio="B-matricula">290 €</b><span>matrícula del permiso B · práctica de 45 min a <span data-precio="B-practica">40 €</span></span></p>
+      <div class="hero-acc">
+        <button class="btn btn-oro" type="button" data-chat data-texto="Quiero matricularme"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Matricularme por WhatsApp</button>
+        <a class="btn btn-claro" href="#tarifas">Ver todas las tarifas</a>
+      </div>
+      <ul class="hero-datos"><li>Coche, moto y ciclomotor</li><li>Matrícula y prácticas por WhatsApp</li><li>Coche manual y automático</li></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="tarifas" aria-labelledby="tTarifas">
+    <div class="wrap">
+      <div class="sec-cab">
+        <div>
+          <p class="antetitulo">Permisos y tarifas</p>
+          <h2 id="tTarifas">Lo que cuesta cada carnet, sin letra pequeña</h2>
+          <p class="entradilla">Matrícula, prácticas sueltas y bonos de cada permiso. La tasa de Tráfico va aparte y se paga una sola vez.</p>
+        </div>
+      </div>
+      <div class="selector" id="selector" role="group" aria-label="Elige un permiso"></div>
+      <article class="tarifa" id="tarifa" aria-live="polite"></article>
+      <p class="aviso-precios" id="avisoPrecios"></p>
+      <details class="comparar">
+        <summary>Comparar todos los permisos en una tabla</summary>
+        <div class="tabla-scroll"><table id="tablaPrecios"><thead><tr><th scope="col">Permiso</th><th scope="col">Matrícula</th><th scope="col">Práctica</th><th scope="col">Bono 10</th><th scope="col">Bono 20</th><th scope="col">Edad</th></tr></thead><tbody></tbody></table></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec sec-verde" id="calculadora" aria-labelledby="tCalc">
+    <div class="wrap">
+      <div class="sec-cab">
+        <div>
+          <p class="antetitulo">Calculadora del carnet</p>
+          <h2 id="tCalc">¿Cuánto te va a costar en total?</h2>
+          <p class="entradilla">Elige el permiso y cuántas prácticas crees que harás. Te sumamos todo con el bono que más te conviene.</p>
+        </div>
+      </div>
+      <div class="calc">
+        <form class="calc-form" id="calcForm" onsubmit="return false">
+          <div class="campo"><label for="calcPermiso">Permiso</label><select id="calcPermiso"></select></div>
+          <div class="campo">
+            <label for="calcPracticas">Prácticas de 45 minutos</label>
+            <div class="rango"><input type="range" id="calcPracticas" min="0" max="40" step="1" value="20"><output id="calcPracticasN" for="calcPracticas">20</output></div>
+            <small id="calcMedia"></small>
+          </div>
+          <label class="check"><input type="checkbox" id="calcTasa" checked> Incluir la tasa de Tráfico</label>
+        </form>
+        <div class="calc-total" aria-live="polite">
+          <div id="calcLineas"></div>
+          <div class="suma"><span>Total aproximado</span><b id="calcTotal">0 €</b></div>
+          <p id="calcNota"></p>
+          <button class="btn btn-oro" type="button" id="calcMatricula" data-chat data-texto="Quiero matricularme"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Empezar la matrícula</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="como-funciona" aria-labelledby="tComo">
+    <div class="wrap">
+      <div class="sec-cab">
+        <div>
+          <p class="antetitulo">Cómo funciona</p>
+          <h2 id="tComo">Del primer test al carnet, en cuatro pasos</h2>
+        </div>
+        <a class="enlace" href="#preguntas">Qué papeles necesitas →</a>
+      </div>
+      <ol class="pasos" id="pasos"></ol>
+      <div class="franja-datos">
+        <div class="dato" data-assumed><b>3-5</b><span>semanas de media para aprobar el teórico</span></div>
+        <div class="dato" data-assumed><b>15-25</b><span>prácticas suele necesitar el permiso B</span></div>
+        <div class="dato"><b>2</b><span>convocatorias de examen incluidas en la tasa</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-blanca" id="teorico" aria-labelledby="tTeorico">
+    <div class="wrap doble">
+      <div>
+        <p class="antetitulo">El teórico</p>
+        <h2 id="tTeorico">Clases en el aula y tests en el móvil</h2>
+        <p class="entradilla">Con la matrícula tienes el teórico online ilimitado, con tests como los del examen, y clases en el aula de la autoescuela con tu profesor.</p>
+        <table class="horario" id="horarioAula"><caption class="visualmente-oculto">Horario de las clases de teórico en el aula</caption><thead><tr><th scope="col">Día</th><th scope="col">Hora</th><th scope="col">Tema</th></tr></thead><tbody></tbody></table>
+        <div class="acciones">
+          <button class="btn" type="button" data-chat data-texto="Clases de teórico">Preguntar por el aula</button>
+        </div>
+      </div>
+      <div class="foto-marco foto-ancha"><img src="assets/img/senal-40-960.webp" srcset="assets/img/senal-40-500.webp 500w, assets/img/senal-40-960.webp 960w" sizes="(max-width: 980px) 100vw, 50vw" alt="Señal de velocidad máxima de 40 junto a unos arbustos" width="960" height="500" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="practicas" aria-labelledby="tPracticas">
+    <div class="wrap">
+      <div class="sec-cab">
+        <div>
+          <p class="antetitulo">Prácticas y vehículos</p>
+          <h2 id="tPracticas">Siempre con el mismo profesor</h2>
+          <p class="entradilla" id="textoPracticas">Las prácticas empiezan en la autoescuela y recorren la ciudad, incluidas las rotondas y calles donde te examinarás.</p>
+        </div>
+        <button class="enlace" type="button" data-chat data-alumna="1" data-texto="Reservar práctica" style="border:0;background-color:transparent">Probar a reservar una práctica →</button>
+      </div>
+      <div class="flota" id="flota"></div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="asistente" aria-labelledby="tAsis">
+    <div class="wrap asistente">
+      <div>
+        <p class="antetitulo">WhatsApp a cualquier hora</p>
+        <h2 id="tAsis">Un asistente que contesta mientras la oficina está cerrada</h2>
+        <p class="entradilla">Pregunta precios, matricúlate o reserva tus prácticas desde WhatsApp. Si algo necesita a una persona, se lo pasa a la oficina con todo lo que ya le has contado.</p>
+        <div class="funciones">
+          <div class="funcion"><b>Matrícula en 4 preguntas</b><span>Con código para pagar por Bizum o en la oficina.</span></div>
+          <div class="funcion"><b>Reserva, cambia o cancela</b><span>Prácticas con tu profesor, respetando las 24 horas.</span></div>
+          <div class="funcion"><b>Tu examen y tu progreso</b><span>Fecha, resultado y prácticas que te quedan.</span></div>
+          <div class="funcion"><b>Nunca se inventa nada</b><span>Lo que no sabe, se lo pasa a la oficina.</span></div>
+        </div>
+        <div class="acciones">
+          <button class="btn" type="button" data-chat>Probar el asistente</button>
+          <a class="btn btn-linea" href="panel/">Ver el panel de la oficina</a>
+        </div>
+      </div>
+      <div class="movil" aria-hidden="true">
+        <div class="movil-pantalla">
+          <div class="movil-cab"><img src="assets/marca/icono.svg" alt="" width="36" height="36" loading="lazy"><span><b>Autoescuela Rotonda</b><small>en línea</small></span></div>
+          <div class="movil-msgs" id="movilMsgs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-blanca" id="preguntas" aria-labelledby="tPreg">
+    <div class="wrap preguntas">
+      <div>
+        <p class="antetitulo">Preguntas frecuentes</p>
+        <h2 id="tPreg">Lo que más nos preguntáis</h2>
+        <div class="docs">
+          <h3>Qué traer para matricularte</h3>
+          <ul class="lista-ok" id="docs"></ul>
+        </div>
+        <div class="acciones"><button class="btn btn-linea" type="button" data-chat>Preguntar otra cosa</button></div>
+      </div>
+      <div class="acordeon" id="acordeon"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="visita" aria-labelledby="tVisita">
+    <div class="wrap visita">
+      <div class="visita-txt">
+        <p class="antetitulo">Dónde estamos</p>
+        <h2 id="tVisita">La oficina, en el centro</h2>
+        <p class="direccion">Calle Mayor 12, local 3<small>Guadalajara · dirección de ejemplo</small></p>
+        <div class="horas" id="horas"></div>
+        <div class="acciones">
+          <a class="btn" id="comoLlegar" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Mayor+12+Guadalajara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
+          <button class="btn btn-linea" type="button" data-chat data-texto="Quiero hablar con la oficina">Hablar con la oficina</button>
+        </div>
+        <div class="opiniones" id="opiniones">
+          <img src="assets/iconos/google.svg" alt="" width="40" height="40" loading="lazy">
+          <div class="op-txt">
+            <b>Opiniones en Google</b>
+            <span id="opNota">Lee lo que cuentan quienes ya se sacaron el carnet con nosotros.</span>
+          </div>
+          <div class="op-acc">
+            <a class="enlace" id="opLeer" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Mayor+12+Guadalajara" target="_blank" rel="noopener">Leer opiniones</a>
+            <a class="enlace" id="opEscribir" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Mayor+12+Guadalajara" target="_blank" rel="noopener">Dejar la tuya</a>
+          </div>
+        </div>
+      </div>
+      <div class="mapa" id="mapa">
+        <img src="assets/img/senal-40-960.webp" srcset="assets/img/senal-40-500.webp 500w, assets/img/senal-40-960.webp 960w" sizes="(max-width: 980px) 100vw, 50vw" alt="Señal de velocidad máxima de 40 en una calle" width="960" height="720" loading="lazy">
+        <div class="mapa-velo">
+          <button class="btn btn-oro" type="button" id="verMapa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Ver el mapa aquí</button>
+          <small>Se abre Google Maps dentro de la página</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre" aria-labelledby="tCierre">
+    <img src="assets/img/photo-f75370797-960.webp"  alt="" width="960" height="720" loading="lazy">
+    <div class="wrap">
+      <p class="antetitulo" style="color:var(--oro)">Empieza hoy</p>
+      <h2 id="tCierre">El carnet empieza con un <em>«hola»</em></h2>
+      <p class="entradilla" style="color:rgb(255 255 255 / .85)">Escríbenos por WhatsApp a cualquier hora: te contamos todo y te matriculamos en cuatro preguntas.</p>
+      <div class="acciones">
+        <button class="btn btn-oro" type="button" data-chat data-texto="Hola"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</button>
+        <a class="btn btn-claro" href="#tarifas">Ver tarifas</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div>
+      <a class="marca" href="#principal" aria-label="Autoescuela Rotonda, inicio"><img src="assets/marca/icono.svg" alt="" width="42" height="42" loading="lazy"><span><b>Rotonda</b><small>Autoescuela · Guadalajara</small></span></a>
+      <p style="margin-top:14px;max-width:34ch">Carnet de coche, moto y ciclomotor en Guadalajara. Autoescuela inventada: es una web de ejemplo.</p>
+    </div>
+    <div>
+      <h3>Permisos</h3>
+      <ul id="piePermisos"></ul>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul>
+        <li><a id="pieMapa" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Mayor+12+Guadalajara" target="_blank" rel="noopener">Calle Mayor 12, Guadalajara</a></li>
+        <li><a id="pieOpiniones" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Mayor+12+Guadalajara" target="_blank" rel="noopener">Opiniones en Google</a></li>
+        <li id="pieHorario"></li>
+        <li><button class="pie-boton" type="button" data-chat>WhatsApp: escríbenos</button></li>
+        <li><a href="panel/">Panel de la oficina</a></li>
+      </ul>
+    </div>
+    <div class="pie-fin">
+      <span>Web de ejemplo hecha por <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a> · Autoescuela Rotonda no existe: nombre, precios y datos son inventados · el chat es el asistente de verdad funcionando con esos datos</span>
+      <span id="creditos">Fotos de Wikimedia Commons: Eric (CC BY 2.0), Jialxv, Oilisab y John Torcasio (CC BY-SA 4.0), jacilluch (CC BY-SA 2.0), Yinan Chen y U.S. Space Force (dominio público); algunas recortadas o retocadas</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="barra-movil" aria-label="Acciones rápidas">
+  <a class="btn btn-linea" href="#tarifas">Tarifas</a>
+  <button class="btn" type="button" data-chat data-texto="Quiero matricularme"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</button>
+</nav>
+
+<div class="chat" id="chat" hidden>
+  <div class="chat-caja" role="dialog" aria-modal="false" aria-labelledby="chatTitulo">
+    <div class="chat-cab">
+      <span class="av"><img src="assets/marca/icono.svg" alt="" width="40" height="40" loading="lazy"></span>
+      <span class="chat-quien"><b id="chatTitulo">Autoescuela Rotonda</b><small id="chatEstado">en línea · contesta al momento</small></span>
+      <button class="chat-cerrar chat-nuevo" id="chatNuevo" type="button" aria-label="Empezar una conversación nueva" title="Empezar de nuevo"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
+      <button class="chat-cerrar" id="chatCerrar" type="button" aria-label="Cerrar el chat">✕</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+    <div class="chat-sug" id="chatSug"></div>
+    <form class="chat-form" id="chatForm">
+      <label class="visualmente-oculto" for="chatTexto">Tu mensaje</label>
+      <input id="chatTexto" autocomplete="off" placeholder="Escribe un mensaje" maxlength="500">
+      <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button>
+    </form>
+    <p class="chat-nota"><span id="chatQuien">Escribes como alguien que pregunta por primera vez.</span> <button type="button" class="chat-cambia" id="chatCambia">Probar como alumna</button><br>Demostración: lo que hagas aquí aparece en el <a href="panel/">panel de la oficina</a>.</p>
+  </div>
+</div>
+<button class="chat-flotante" id="chatFlotante" type="button" data-chat aria-label="Abrir el chat de WhatsApp de Autoescuela Rotonda"><span class="aviso">¿Te ayudo con el carnet? 🚗</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></symbol></svg>
+
+<script src="js/datos-autoescuela.js"></script>
+<script src="js/sitio.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>
