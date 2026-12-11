@@ -22,6 +22,7 @@ body.chat-abierto .chat-flotante,body.menu-abierto .chat-flotante{opacity:0;poin
 .chat-msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.4;overscroll-behavior:contain}
 .cm{max-width:86%;margin:0;padding:8px 11px 6px;border-radius:10px;background:#fff;box-shadow:0 1px 1px rgb(0 0 0 / .08);overflow-wrap:anywhere}
 .cm.yo{align-self:flex-end;background:#d9fdd3}
+.cm.nota{max-width:none;background:#fff8e1;color:#5b4a12;border:1px dashed #d9b84a;font-size:13.5px}.cm.nota a{color:inherit;font-weight:600}
 .cm a{color:#027eb5}
 .cm .h{display:block;text-align:right;font-size:11px;color:#8a9399;margin-top:2px}
 .cm .vistos{font-style:normal;color:#34b7f1;margin-left:4px;letter-spacing:-3px}
