@@ -342,3 +342,9 @@ tr.hoy td{background:var(--verde-3)}
 /* ---------- aviso de web de ejemplo */
 .aviso-demo{background:#0f3b2e;color:#fff;font-size:14px;line-height:1.4;text-align:center;padding:8px 16px}
 .aviso-demo b{color:#f2b33d}.aviso-demo a{color:#fff;text-decoration:underline;text-underline-offset:2px;margin-left:6px;display:inline-block;padding:6px 0}
+/* en el móvil la franja va en una línea: «Web de ejemplo de ImpactWere · Ver todas las plantillas» */
+@media (max-width:600px){.aviso-demo .aviso-largo{display:none}.aviso-demo{padding-block:0}}
+@media (pointer:fine){.aviso-demo a{padding:2px 0}}
+/* con el dedo, todo lo pulsable de al menos 40 px (W0008): pie, franja de ejemplo y el botón del menú, que a 320 px encogía */
+.menu-boton{flex-shrink:0}
+@media (max-width:720px),(pointer:coarse){.pie a,.pie-boton{min-height:40px}.pie-boton{display:inline-flex;align-items:center}.aviso-demo a{padding:10px 0}}
