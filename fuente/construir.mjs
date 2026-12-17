@@ -70,24 +70,6 @@ const web = {
 fs.mkdirSync(path.join(RAIZ, 'js'), { recursive: true });
 fs.writeFileSync(path.join(RAIZ, 'js', 'datos-autoescuela.js'), `/* generado por fuente/construir.mjs a partir de Bot/negocio.json: no editar aquí */\nwindow.AE=${JSON.stringify(web)};\n`);
 
-// --- datos estructurados para Google (DrivingSchool), en index.html: dirección, horario, mapa y precios de la ficha
-const DIAS_LD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const horasLD = [];
-for (const [d, tramos] of Object.entries(N.horarioOficina || {})) for (const [a, b] of tramos) horasLD.push({ '@type': 'OpeningHoursSpecification', dayOfWeek: DIAS_LD[d], opens: a, closes: b });
-// la calle sin número (está por confirmar y la web tampoco lo enseña)
-const ld = {
-  '@context': 'https://schema.org', '@type': 'DrivingSchool', name: N.nombre, url: 'https://impactwere.github.io/autoescuela-web/',
-  image: 'https://impactwere.github.io/autoescuela-web/share.jpg', hasMap: web.mapa, priceRange: '€€',
-  address: { '@type': 'PostalAddress', streetAddress: N.direccion.replace(/,\s*\d+.*$/, ''), addressLocality: N.ciudad, addressRegion: N.provincia || 'Guadalajara', addressCountry: 'ES' },
-  openingHoursSpecification: horasLD,
-  makesOffer: (N.permisos || []).map((p) => ({ '@type': 'Offer', name: `Matrícula ${p.nombre}`, price: p.matricula, priceCurrency: 'EUR' })),
-  ...(N.valoracion && N.valoracion.nota && N.valoracion.total ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: N.valoracion.nota, reviewCount: N.valoracion.total } } : {}),
-};
-const IDX = path.join(RAIZ, 'index.html');
-const idx = fs.readFileSync(IDX, 'utf8');
-const idx2 = idx.replace(/<script type="application\/ld\+json" id="datosNegocio">[\s\S]*?<\/script>/, `<script type="application/ld+json" id="datosNegocio">${JSON.stringify(ld)}</script>`);
-if (idx2 === idx && !idx.includes(JSON.stringify(ld))) throw new Error('index.html ha cambiado: no encuentro <script id="datosNegocio">');
-if (idx2 !== idx) fs.writeFileSync(IDX, idx2);
 
 // --- el panel ----------------------------------------------------------------------------------
 let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8').split('\r\n').join('\n');
