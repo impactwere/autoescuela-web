@@ -81,6 +81,7 @@
 
   // ---------------------------------------------------------------- calculadora
   const MEDIA = { B: [15, 25], BA2: [20, 32], A2: [8, 14], A1: [8, 12], AM: [3, 6] };
+  $('calcForm').addEventListener('submit', (e) => e.preventDefault()); // antes onsubmit="return false" en el HTML (la CSP no deja on*=)
   $('calcPermiso').innerHTML = lista.map((p) => `<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join('');
   /** El coste de n prácticas con la mejor combinación de bonos y sueltas. */
   function mejorPrecio(p, n) {

@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vídeo: la web y el asistente de WhatsApp de una autoescuela · ImpactWere</title>
@@ -12,25 +14,7 @@
 <meta property="og:type" content="video.other">
 <meta property="og:video" content="https://impactwere.github.io/autoescuela-web/video/web-y-asistente.mp4">
 <link rel="icon" href="../assets/marca/icono.svg" type="image/svg+xml">
-<style>
-  @font-face{font-family:Barlow;src:url(../assets/fuentes/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
-  @font-face{font-family:"Barlow Condensed";src:url(../assets/fuentes/barlow-condensed-800-italic.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:#0b2a21;color:#d7e6df;font:400 18px/1.5 Barlow,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px}
-  main{width:100%;max-width:1100px}
-  .eti{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#13201b;background:#f2b33d;padding:6px 10px;border-radius:6px}
-  h1{margin:14px 0 8px;font:800 italic clamp(34px,6vw,58px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}
-  h1 em{color:#f2b33d}
-  p{margin:0 0 20px;max-width:720px}
-  video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 30px 70px -20px #000}
-  .botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-  .botones a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none}
-  .p{background:#25d366;color:#0b2a21}
-  .s{border:2px solid #f2b33d;color:#fff}
-  .p:focus-visible,.s:focus-visible{outline:3px solid #fff;outline-offset:3px}
-  small{display:block;margin-top:22px;color:#9fb8ad}
-  small a{color:#f2b33d}
-</style>
+<link rel="stylesheet" href="video.css">
 </head>
 <body>
 <main>
@@ -46,7 +30,7 @@
     <a class="s" href="../panel/">Ver el panel de la oficina</a>
     <a class="s" href="https://impactwere.github.io/">Quiénes somos</a>
   </div>
-  <small>Autoescuela Rotonda es inventada: es nuestra web de ejemplo. La de tu autoescuela llevaría tus precios, tus profesores y tu WhatsApp. <a href="https://impactwere.github.io/">impactwere.github.io</a></small>
+  <small>Autoescuela Rotonda es inventada: es nuestra web de ejemplo. La de tu autoescuela llevaría tus precios, tus profesores y tu WhatsApp. <a href="https://impactwere.github.io/">impactwere.github.io</a> · <a href="../privacidad.html">Aviso legal y privacidad</a></small>
 </main>
 </body>
 </html>

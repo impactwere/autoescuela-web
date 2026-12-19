@@ -79,7 +79,7 @@ try {
   ok(await js(`document.querySelectorAll('#acordeon details').length`) >= 8, 'hay preguntas frecuentes de la ficha');
   ok(await js(`document.querySelectorAll('#tablaPrecios tbody tr').length`) === await js(`document.querySelectorAll('#selector button').length`), 'la tabla compara todos los permisos');
   ok(!await js(`!!document.getElementById('profesionales')`), 'sin sección de permisos profesionales (la ficha de ejemplo no los tiene)');
-  ok(await js(`!!document.querySelector('.aviso-demo') && /ejemplo/i.test(document.querySelector('.aviso-demo').innerText)`), 'el aviso de web de ejemplo se ve arriba');
+  ok(await js(`!!document.querySelector('.aviso-demo') && /ejemplo|demostraci[oó]n/i.test(document.querySelector('.aviso-demo').innerText)`), 'el aviso de web de demostración se ve arriba');
   ok(!/trofeo|marchamalo/i.test(await js(`document.documentElement.outerHTML`)), 'no queda nada de Trofeo ni de Marchamalo');
   ok(/google\.com\/maps/.test(await js(`document.getElementById('comoLlegar').href + document.getElementById('opLeer').href`)), 'cómo llegar y opiniones enlazan a Google Maps');
   ok(/(Abierta|Cerrada) ahora/.test(await js(`document.getElementById('horas').innerText`)), 'el horario dice si la oficina está abierta ahora');

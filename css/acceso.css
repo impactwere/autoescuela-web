@@ -24,3 +24,8 @@
 .acceso-volver{display:inline-flex;align-items:center;min-height:44px;color:#14513f;font-weight:500}
 .acceso,.acceso *{font-family:"Fira Sans",system-ui,sans-serif}.acceso-caja{color:#141416;color-scheme:light}
 .acceso-marca b{font:700 19px/1 Fira,system-ui,sans-serif;color:#14513f}
+
+/* pie del panel: enlace legal */
+.pie-panel{padding:18px 16px 28px;text-align:center;font-size:13px;color:inherit}
+.pie-panel a{color:inherit;text-underline-offset:3px;display:inline-block;padding-block:8px}
+.acceso-caja{color:#1f2a37}
