@@ -17,8 +17,8 @@ Publicada en https://impactwere.github.io/autoescuela-web/ (repositorio público
 | `js/chat.js`, `css/chat.css` | El chat de WhatsApp (visitante o «Probar como alumna») |
 | `panel/`, `js/acceso.js` | El panel de la oficina (generado) y su entrada «¿Quién entra?» |
 | `js/bot.js`, `js/datos-autoescuela.js` | **Generados** por `npm run construir` desde `../BOT_autoescuela-bot` (no se editan a mano) |
-| `fuente/` | `construir.mjs` (esbuild), `entrada.js` (rutas `/api/...` en el navegador), adaptadores y `prueba-navegador.mjs` |
-| `share.jpg`, `fuente/tarjeta.html` | Imagen al compartir el enlace (1200×630), capturada de `tarjeta.html` |
+| `fuente/` | `construir.mjs` (esbuild), `entrada.js` (rutas `/api/...` en el navegador), adaptadores, `prueba-navegador.mjs` y `diseno/rotonda.js`, la rotonda en 3D de la portada (three.js) |
+| `share.jpg` | Imagen al compartir el enlace (1200×630): una captura de la portada. `fuente/tarjeta.html` es la tarjeta anterior |
 
 ## Comandos
 ```bash

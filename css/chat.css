@@ -64,4 +64,4 @@ body.chat-abierto .chat-flotante,body.menu-abierto .chat-flotante{opacity:0;poin
 .enlace-chat:hover{background:rgb(20 81 63 / .16)}
 
 /* en el móvil, mientras se ve la portada (que ya tiene su botón), el flotante no tapa nada */
-@media (max-width:640px){.en-portada .chat-flotante{transform:scale(0);visibility:hidden}}
+@media (max-width:640px),(max-height:480px){.en-portada .chat-flotante{transform:scale(0);visibility:hidden}}
