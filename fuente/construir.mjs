@@ -71,13 +71,16 @@ fs.mkdirSync(path.join(RAIZ, 'js'), { recursive: true });
 fs.writeFileSync(path.join(RAIZ, 'js', 'datos-autoescuela.js'), `/* generado por fuente/construir.mjs a partir de Bot/negocio.json: no editar aquí */\nwindow.AE=${JSON.stringify(web)};\n`);
 
 
+// --- la rotonda en 3D de la portada (fuente/diseno) ------------------------------------------------
+await build({ entryPoints: [path.join(AQUI, 'diseno', 'rotonda.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', charset: 'utf8', legalComments: 'none', outfile: path.join(RAIZ, 'js', 'rotonda.js'), logLevel: 'warning' });
+
 // --- el panel ----------------------------------------------------------------------------------
 let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8').split('\r\n').join('\n');
 const cambia = (de, a, que) => { if (!h.includes(de)) throw new Error(`El panel ha cambiado: no encuentro ${que}`); h = h.replace(de, a); };
 h = h.replaceAll('url(/fuentes/', 'url(../assets/fuentes/');
-// los colores de la plantilla (verde pista y oro) desde el primer pintado
-cambia('--azul:#0d4c92;--azul2:#0a3d76;--amarillo:#ffc400;', '--azul:#14513f;--azul2:#0d3a2d;--amarillo:#f2b33d;', 'los colores');
-cambia('<title>Autoescuela · asistente de WhatsApp y panel de oficina</title>', `<title>Panel de oficina · ${N.nombre}</title>\n<link rel="icon" href="../assets/marca/icono.svg" type="image/svg+xml">\n<meta name="robots" content="noindex">\n<meta name="theme-color" content="#14513f">\n<link rel="stylesheet" href="../css/acceso.css">`, 'el título');
+// los colores de la plantilla (azul de señal y ámbar) desde el primer pintado
+cambia('--azul:#0d4c92;--azul2:#0a3d76;--amarillo:#ffc400;', '--azul:#0a4da2;--azul2:#083b7c;--amarillo:#ffc21a;', 'los colores');
+cambia('<title>Autoescuela · asistente de WhatsApp y panel de oficina</title>', `<title>Panel de oficina · ${N.nombre}</title>\n<link rel="icon" href="../assets/marca/icono.svg" type="image/svg+xml">\n<meta name="robots" content="noindex">\n<meta name="theme-color" content="#0a4da2">\n<link rel="stylesheet" href="../css/acceso.css">`, 'el título');
 cambia('<header class="barra">', '<header class="barra">\n  <a class="volver" href="../" title="Volver a la web" aria-label="Volver a la web">←</a>', 'la cabecera');
 h = h.replace(/<div class="senal" aria-hidden="true">[\s\S]*?<\/div>/, '<div class="senal" aria-hidden="true"><img src="../assets/marca/icono.svg" alt="" width="32" height="32"></div>');
 // el avatar del chat del simulador: el icono de la marca, no la «A» de la plantilla
