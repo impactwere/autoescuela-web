@@ -71,13 +71,16 @@ fs.mkdirSync(path.join(RAIZ, 'js'), { recursive: true });
 fs.writeFileSync(path.join(RAIZ, 'js', 'datos-autoescuela.js'), `/* generado por fuente/construir.mjs a partir de Bot/negocio.json: no editar aquí */\nwindow.AE=${JSON.stringify(web)};\n`);
 
 
+// --- la rotonda en 3D de la portada (fuente/diseno) ------------------------------------------------
+await build({ entryPoints: [path.join(AQUI, 'diseno', 'rotonda.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', charset: 'utf8', legalComments: 'none', outfile: path.join(RAIZ, 'js', 'rotonda.js'), logLevel: 'warning' });
+
 // --- el panel ----------------------------------------------------------------------------------
 let h = fs.readFileSync(path.join(BOT, 'public', 'index.html'), 'utf8').split('\r\n').join('\n');
 const cambia = (de, a, que) => { if (!h.includes(de)) throw new Error(`El panel ha cambiado: no encuentro ${que}`); h = h.replace(de, a); };
 h = h.replaceAll('url(/fuentes/', 'url(../assets/fuentes/');
-// los colores de la plantilla (verde pista y oro) desde el primer pintado
-cambia('--azul:#0d4c92;--azul2:#0a3d76;--amarillo:#ffc400;', '--azul:#14513f;--azul2:#0d3a2d;--amarillo:#f2b33d;', 'los colores');
-cambia('<title>Autoescuela · asistente de WhatsApp y panel de oficina</title>', `<title>Panel de oficina · ${N.nombre}</title>\n<link rel="icon" href="../assets/marca/icono.svg" type="image/svg+xml">\n<meta name="robots" content="noindex">\n<meta name="theme-color" content="#14513f">\n<link rel="stylesheet" href="../css/acceso.css">`, 'el título');
+// los colores de la plantilla (azul de señal y ámbar) desde el primer pintado
+cambia('--azul:#0d4c92;--azul2:#0a3d76;--amarillo:#ffc400;', '--azul:#0a4da2;--azul2:#083b7c;--amarillo:#ffc21a;', 'los colores');
+cambia('<title>Autoescuela · asistente de WhatsApp y panel de oficina</title>', `<title>Panel de oficina · ${N.nombre}</title>\n<link rel="icon" href="../assets/marca/icono.svg" type="image/svg+xml">\n<meta name="robots" content="noindex">\n<meta name="theme-color" content="#0a4da2">\n<link rel="stylesheet" href="../css/acceso.css">`, 'el título');
 cambia('<header class="barra">', '<header class="barra">\n  <a class="volver" href="../" title="Volver a la web" aria-label="Volver a la web">←</a>', 'la cabecera');
 h = h.replace(/<div class="senal" aria-hidden="true">[\s\S]*?<\/div>/, '<div class="senal" aria-hidden="true"><img src="../assets/marca/icono.svg" alt="" width="32" height="32"></div>');
 // el avatar del chat del simulador: el icono de la marca, no la «A» de la plantilla
@@ -89,6 +92,8 @@ cambia('<span class="chip">Datos de demostración</span>', '<span class="chip" t
 cambia('</main>\n\n<script>', '</main>\n\n<script src="../js/bot.js"></script>\n<script src="../js/acceso.js"></script>\n<script>', 'el código del panel');
 // verde de «hecha» del panel base: sube a 5,2:1 con texto blanco (axe color-contrast)
 cambia('--verde:#1f8a4c', '--verde:#1b7d45', 'el verde del panel');
+// las horas libres de «Prácticas» van en un gris de 2,1:1; con este suben a 6:1
+cambia('.hueco-p.libre{color:#aab2ba}', '.hueco-p.libre{color:#5b6570}', 'el gris de las horas libres');
 // la burbuja de ayuda solo repite el aria-label de cada elemento (axe aria-tooltip-name)
 if (h.includes("tip.setAttribute('role', 'tooltip');")) h = h.replace("tip.setAttribute('role', 'tooltip');", "tip.setAttribute('aria-hidden', 'true');");
 // enlace legal en el pie del panel (lista de publicación L2)

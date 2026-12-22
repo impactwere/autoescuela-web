@@ -53,3 +53,6 @@ Si este repositorio está clonado suelto (sin la carpeta de trabajo): `gh repo c
 ## Notas propias
 
 (Apunta aquí lo que aprendas de este repositorio que no esté en el código: decisiones, cuentas, trampas.)
+
+- **Diseño (diciembre de 2026):** la rotonda en 3D está en `fuente/diseno/rotonda.js`; `npm run construir` la empaqueta en `js/rotonda.js`.
+  Si cambia, hay que volver a capturar `assets/img/portada-rotonda.webp` (sin 3D) y `share.jpg` (al compartir).

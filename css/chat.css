@@ -60,5 +60,8 @@ body.chat-abierto .chat-flotante,body.menu-abierto .chat-flotante{opacity:0;poin
 .hoja-cab b{font-size:16px}
 .hoja-cerrar{width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:18px}
 .hoja-cerrar:hover{background:#f3f1ec}
-.enlace-chat{display:inline-block;margin-top:4px;padding:6px 10px;border-radius:8px;background:rgb(20 81 63 / .08);color:#14513f;font-weight:700;text-decoration:none;word-break:normal}
+.enlace-chat{display:inline-block;margin-top:4px;padding:6px 10px;border-radius:8px;background:rgb(10 77 162 / .08);color:#0a4da2;font-weight:700;text-decoration:none;word-break:normal}
 .enlace-chat:hover{background:rgb(20 81 63 / .16)}
+
+/* en el móvil, mientras se ve la portada (que ya tiene su botón), el flotante no tapa nada */
+@media (max-width:640px),(max-height:480px){.en-portada .chat-flotante{transform:scale(0);visibility:hidden}}
