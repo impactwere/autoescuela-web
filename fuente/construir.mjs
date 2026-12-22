@@ -92,6 +92,8 @@ cambia('<span class="chip">Datos de demostración</span>', '<span class="chip" t
 cambia('</main>\n\n<script>', '</main>\n\n<script src="../js/bot.js"></script>\n<script src="../js/acceso.js"></script>\n<script>', 'el código del panel');
 // verde de «hecha» del panel base: sube a 5,2:1 con texto blanco (axe color-contrast)
 cambia('--verde:#1f8a4c', '--verde:#1b7d45', 'el verde del panel');
+// las horas libres de «Prácticas» van en un gris de 2,1:1; con este suben a 6:1
+cambia('.hueco-p.libre{color:#aab2ba}', '.hueco-p.libre{color:#5b6570}', 'el gris de las horas libres');
 // la burbuja de ayuda solo repite el aria-label de cada elemento (axe aria-tooltip-name)
 if (h.includes("tip.setAttribute('role', 'tooltip');")) h = h.replace("tip.setAttribute('role', 'tooltip');", "tip.setAttribute('aria-hidden', 'true');");
 // enlace legal en el pie del panel (lista de publicación L2)

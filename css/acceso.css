@@ -4,7 +4,7 @@
 .acceso{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#083b7c;transition:opacity .35s}
 .acceso.fuera{opacity:0}
 .acceso-caja{width:min(440px,100%);background:#fff;border-radius:18px;padding:32px;box-shadow:0 30px 80px #0005;animation:accEntra .5s cubic-bezier(.22,1,.36,1)}
-@keyframes accEntra{from{opacity:0;transform:translateY(14px)}}
+@keyframes accEntra{from{transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){.acceso-caja{animation:none}.acceso{transition:none}}
 .acceso-marca{display:flex;align-items:center;gap:10px}
 .acceso-marca img{height:46px;width:auto}
