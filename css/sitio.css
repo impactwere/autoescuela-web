@@ -343,6 +343,14 @@ h1{font-size:clamp(3.4rem,min(7.5vw,16svh),8.4rem);line-height:.84;letter-spacin
   .profes figure{height:52svh}
   .selector button{padding-inline:14px}
 }
+/* con las barras del navegador puestas: la rotonda, más pequeña y más arriba, para que los coches no pisen el titular y el botón entre en la primera pantalla */
+@media (max-width:760px) and (max-height:860px) and (orientation:portrait){#rotonda{height:calc(88svh - 61px)}}
+@media (max-width:760px) and (max-height:740px) and (orientation:portrait){
+  .hero{padding-top:37svh;padding-bottom:16px;gap:9px}
+  #rotonda{height:calc(84svh - 61px)}
+  .hero-texto p{min-height:0;font-size:.97rem;line-height:1.4}
+  .salida{padding:12px 10px 8px}
+}
 @media (max-width:360px){.salida{flex-direction:column;align-items:flex-start;gap:0}.selector{gap:4px}}
 @media (min-aspect-ratio:11/10) and (max-height:620px){.hero{min-height:460px}.hero-texto{bottom:22px;gap:10px}.hero-texto p{min-height:0;font-size:1rem}h1{font-size:15svh}.salida{padding:8px 14px 5px;min-width:0}.salida span{font-size:1.25rem}.salida b{font-size:1rem}}
 @media (min-width:1500px){.visita-txt{max-width:760px}}
