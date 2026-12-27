@@ -97,6 +97,8 @@ cambia('.hueco-p.libre{color:#aab2ba}', '.hueco-p.libre{color:#5b6570}', 'el gri
 // la burbuja de ayuda solo repite el aria-label de cada elemento (axe aria-tooltip-name)
 if (h.includes("tip.setAttribute('role', 'tooltip');")) h = h.replace("tip.setAttribute('role', 'tooltip');", "tip.setAttribute('aria-hidden', 'true');");
 // enlace legal en el pie del panel (lista de publicación L2)
+// en el móvil, letra de 16 px al escribir (con menos, el iPhone amplía la página) y en tableta la cabecera entra entera
+cambia('</head>', '<style>@media (max-width:1100px),(pointer:coarse){#soy,#texto{font-size:16px!important}.ver{min-height:32px}}@media (min-width:701px) and (max-width:1000px){.barra .chip,.barra .sub{display:none}}</style>\n</head>', 'el final de la cabecera');
 cambia('</main>\n', '</main>\n<footer class="pie-panel">Demostración de ImpactWere · <a href="../privacidad.html">Aviso legal y privacidad</a> · <a href="../privacidad.html#almacenamiento">Qué se guarda en este navegador</a></footer>\n', 'el final del contenido');
 // política de seguridad (CSP): los scripts en línea del panel pasan a archivos propios; los estilos en línea se quedan
 // porque el panel base usa atributos style="" (riesgo bajo; scripts y conexiones siguen cerrados)
