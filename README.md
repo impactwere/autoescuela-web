@@ -8,7 +8,7 @@ Sale de la web de Autoescuela Trofeo (`Proyectos/Autoescuela_Trofeo/WEB_autoescu
 ni Marchamalo, ni la sección de permisos profesionales (la ficha de ejemplo no los ofrece y el asistente diría que no).
 Arriba lleva el aviso «Web de ejemplo de ImpactWere».
 
-Publicada en https://impactwere.github.io/autoescuela-web/ (repositorio público `impactwere/autoescuela-web`, GitHub Pages desde `main`).
+Publicada en https://impactwere.com/autoescuela-web/ (repositorio público `impactwere/autoescuela-web`, GitHub Pages desde `main`).
 
 ## Qué hay
 | Ruta | Qué es |
@@ -32,7 +32,7 @@ npm run ver         # servidor local en http://localhost:8080
 (nombre en la cabecera, dirección, aviso de ejemplo) se cambian a mano, como se hizo en Trofeo.
 
 ## Vídeo para enseñarla
-`video/` es la página https://impactwere.github.io/autoescuela-web/video/ con `web-y-asistente.mp4` (1:42, sin voz): la web,
+`video/` es la página https://impactwere.com/autoescuela-web/video/ con `web-y-asistente.mp4` (1:42, sin voz): la web,
 el asistente matriculando y reservando una práctica y el panel. Se graba de nuevo con `node fuente/video.mjs` (Chrome de
 hyperframes, música y sonidos de `../BOT_autoescuela-bot/scripts/video/audio4.py`, ffmpeg). Es el enlace que llevan los
 mensajes de `Recursos_ImpactWere/Prospección/autoescuelas-mensajes.html`.
